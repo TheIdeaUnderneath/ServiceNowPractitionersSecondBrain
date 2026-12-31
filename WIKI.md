@@ -14,6 +14,8 @@ Read these first. They override anything else in this file if there is ever a co
 
 2. **Customer isolation is absolute.** When a customer context is active, pages under any *other* `customers/*` folder do not exist to you. Do not read them, grep them, cite them, or let their contents influence answers. Cross-customer reads happen only via the explicit `cross-customer pattern query` command (see §6).
 
+   **Search folder by folder.** A search from the wiki root or from `customers/` loads every customer's text, so never run one, whatever the tool (Grep, Glob, `grep`, `find`, Obsidian search). Read `.active-context` first, then run a separate search with its path set to each folder in scope: `customers/<active-slug>/` (if a customer is active), `practice/`, `servicenow/` and `internal/`. *"Search all my notes"* or *"search everything"* means those folders and no others. If you come across another customer's content by accident, stop, don't use it, and don't say what it contains or which customer it belongs to.
+
 3. **Promotion always requires human review.** Nothing moves from a customer folder into `practice/` without the human approving the abstracted version first. No auto-promotion, ever.
 
 4. **Every answer cites its source tier.** When answering a question, label each claim with where it came from: `[customer]`, `[practice]`, `[servicenow]`, `[email: <subject/date>]`, or `[web: <url>]`. This is how the human audits what's local-truth vs. fetched.
@@ -295,7 +297,7 @@ Each story has its own folder, `customers/<slug>/stories/STRYnnnnnnn/`. Create i
 Instance-wide notes that don't belong to one story go in `environment/`. **Never store passwords, tokens or keys in any of these**, and check scripts and update set XML for them, and for real user data, before filing.
 
 ### `query`
-**Default scope:** active customer (if any) + `practice/` + `servicenow/`.
+**Default scope:** active customer (if any) + `practice/` + `servicenow/`. Search each folder separately, never the wiki root (Rule 2).
 
 **Search order:**
 1. Active customer folder
