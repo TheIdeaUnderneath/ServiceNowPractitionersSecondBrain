@@ -2,14 +2,16 @@
 
 A second brain for ServiceNow consultants, developers and project managers: a personal knowledge base maintained almost entirely by an LLM agent. You curate sources and ask questions. The LLM does the reading, summarizing, filing, cross-referencing, and bookkeeping.
 
-Based on [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), adapted for consulting work where strict customer isolation matters. The original idea file — written by Karpathy and released as a GitHub gist on April 4, 2026 — describes the general pattern of using an LLM to incrementally compile a persistent markdown wiki from raw sources instead of re-deriving knowledge on every query. The schema in `WIKI.md` takes that pattern and tailors it to ServiceNow technical consulting: separate tiers for platform, practice, customer and internal content, strict per-customer isolation, meeting-transcript ingestion with participant and story tracking, and a promote workflow for pulling de-identified lessons up into your reusable practice library. If you want to understand the underlying philosophy, read the original gist first — this README and `WIKI.md` assume you are sold on the pattern and just want to run it for consulting work.
+Based on [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f), adapted for consulting work where strict customer isolation matters. The original idea file — written by Karpathy and released as a GitHub gist on April 4, 2026 — describes the general pattern of using an LLM to incrementally compile a persistent markdown wiki from raw sources instead of re-deriving knowledge on every query. The schema in `WIKI.md` takes that pattern and tailors it to ServiceNow technical consulting: separate tiers for platform, practice, customer and internal content, per-customer isolation, meeting-transcript ingestion with participant and story tracking, and a promote workflow for pulling de-identified lessons up into your reusable practice library. If you want to understand the underlying philosophy, read the original gist first — this README and `WIKI.md` assume you are sold on the pattern and just want to run it for consulting work.
+
+*This is an independent project from The Idea Underneath. It is not affiliated with, endorsed by or supported by ServiceNow.*
 
 ---
 
 ## What this gives you
 
 - A local markdown wiki that accumulates knowledge across every engagement.
-- Strict isolation between customers — nothing from Customer A ever influences advice for Customer B.
+- Separate customer folders, with rules that tell the agent to use only the active customer's. See [the limits](#before-you-put-customer-notes-in-it).
 - A shared **platform tier** (`servicenow/`, meaning the product) for ServiceNow KB articles, docs, community posts, release notes.
 - A shared **practice tier** for your consulting wisdom, de-identified and reusable across engagements.
 - An **internal tier** for your own notes.
@@ -40,8 +42,14 @@ Based on [Andrej Karpathy's LLM Wiki pattern](https://gist.github.com/karpathy/4
 
 ## Setup
 
+### Before you put customer notes in it
+
 > [!IMPORTANT]
-> Your copy will hold customer notes. **Keep it private.** Check your customers' and your company's rules before putting their data in it or pushing it anywhere.
+> - **Keep your copy private.** It will hold customer notes.
+> - **What the agent reads goes to its AI provider.** The files sit on your computer and in your private GitHub repository, but the agent also sends what it reads to the company that runs the model. Check how your plan handles that data, including whether it can be used for training. For Claude Code, see [Data usage](https://code.claude.com/docs/en/data-usage).
+> - **Get approval first.** Meeting notes and design decisions are often confidential under your contract. Only add what your customer and your company allow, both in this repository and with your AI provider. If you aren't sure, ask before you add it.
+> - **Some things never go in,** even with approval: passwords and keys, personal data about a customer's users, contracts, financial or health data, and exports with real production hostnames or IP addresses.
+> - **Customer isolation is a rule, not a lock.** The agent is told to stay out of other customers' folders, but nothing technically stops it, and it can make mistakes. If two customers must be kept strictly apart, use a separate copy for each.
 
 ### Step 1 — Create your copy
 
@@ -249,8 +257,8 @@ Optional plugins worth considering:
 
 A few things baked into `WIKI.md` that affect how you work:
 
-1. **No PII, no confidential data.** Don't ingest customer end-user data, CMDB exports with real production hostnames, contracts, credentials, financial data, or health data. Professional email addresses are fine. The agent will stop and flag anything suspicious during ingest.
-2. **Customer isolation is absolute.** You cannot ask the agent to "use what we did at Acme to advise Globex." That's by design. If there's a pattern worth reusing, promote it to `practice/` first with the names stripped out.
+1. **No PII, and no confidential data of these kinds.** Don't ingest customer end-user data, CMDB exports with real production hostnames, contracts, credentials, financial data, or health data. Professional email addresses are fine. The agent is told to stop and flag anything suspicious during ingest, but check files yourself first. Other customer notes need the approval described in [Before you put customer notes in it](#before-you-put-customer-notes-in-it).
+2. **Customers stay separate.** The agent is told to refuse if you ask it to "use what we did at Acme to advise Globex." That's by design, but it's an instruction and not a security control. If there's a pattern worth reusing, promote it to `practice/` first with the names stripped out.
 3. **Promotion always requires your review.** The agent never auto-moves customer insights to the practice tier. You see a diff and approve each one.
 4. **Meetings are the main ingest volume.** Raw transcripts get aggressively summarized; the transcript is archived, the summary is the primary artifact.
 5. **Story shorthand is resolved by suffix match.** If you say "story 1234," the agent matches the last few digits against existing full story numbers in the active customer's `stories/` folder. If ambiguous, it asks.
