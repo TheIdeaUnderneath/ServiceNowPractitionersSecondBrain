@@ -1,6 +1,0 @@
-{
-  "name": "second-brain",
-  "description": "Add-ons for the ServiceNow Practitioner's Second Brain.",
-  "owner": { "name": "The Idea Underneath" },
-  "plugins": [{ "name": "wiki-context", "source": "./mods/wiki-context" }]
-}

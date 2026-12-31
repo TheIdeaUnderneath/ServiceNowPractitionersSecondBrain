@@ -178,7 +178,7 @@ Customer environment pages should also record the customer's current SN release 
 
 ### `new customer <slug>`
 **Trigger:** Human says they have a new customer.
-1. Set `.active-context` to the new slug and confirm it. Do this first, so that isolation tools allow the new folder to be written.
+1. Set `.active-context` to the new slug and confirm it.
 2. Add a roster line to `customers/_roster.md`.
 3. Create `customers/<slug>/` with the folders in §2, plus `index.md` (with the stakeholder table), `action-items.md` and `risks.md`.
 4. Log it.

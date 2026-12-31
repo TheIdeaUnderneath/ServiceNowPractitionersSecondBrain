@@ -1,8 +1,0 @@
-{
-  "name": "wiki-context",
-  "version": "0.1.0",
-  "author": { "name": "The Idea Underneath" },
-  "license": "Unlicense",
-  "description": "Shows and switches the wiki's active customer context from a dropdown above the prompt, and guards other customers' folders.",
-  "types": "./types/index.d.ts"
-}

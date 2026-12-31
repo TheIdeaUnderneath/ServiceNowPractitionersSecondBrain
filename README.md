@@ -66,16 +66,6 @@ To browse it, open the same folder in Obsidian with **Open folder as vault**.
 
 The agent asks which practice area you work in, records the current ServiceNow release and offers to add your first customer.
 
-### Optional: the context switcher (Claude Code)
-
-The `wiki-context` mod adds a customer dropdown above the prompt and blocks attempts to read another customer's folder. Type this in a Claude Code terminal session, then answer the prompts:
-
-```
-/plugin install wiki-context --marketplace TheIdeaUnderneath/ServiceNowPractitionersSecondBrain
-```
-
-It is a guard rail, not a guarantee. It checks the Read, Edit, Write, Glob, Grep, Bash and PowerShell tools. It doesn't check connector tools, or a command that searches everything without naming `customers/`. It doesn't work in Codex.
-
 ### What's in the box
 
 ```
@@ -89,7 +79,6 @@ second-brain/
 ├── internal/          your own notes
 ├── customers/         one isolated folder per customer
 ├── .claude/           skills and the review board for Claude Code
-├── mods/              the optional context switcher
 └── .agents/           skills for Codex
 ```
 
